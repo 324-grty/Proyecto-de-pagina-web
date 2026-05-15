@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proyecto Final - Lenguajes de Programación</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" href="calendario.png">
+</head>
+<body>
+<div class="login-screen" id="loginScreen">
+<div class="login-box">
+<h2>Iniciar Sesión</h2>
+<input type="text" id="user" placeholder="Usuario" onkeypress="handleEnter(event)">
+<div style="position:relative;">
+<input type="password" id="pass" placeholder="Contraseña" onkeypress="handleEnter(event)">
+<span onclick="togglePassword()" style="position:absolute;right:15px;top:25px;cursor:pointer;color:#2563eb;">👁️</span>
+</div>
+<button onclick="login()">Ingresar</button>
+</div>
+</div>
+<nav class="navbar">
+<h1>Proyecto Final</h1>
+<ul>
+<li><a href="#inicio">Inicio</a></li>
+<li><a href="#calculadora">Calculadora</a></li>
+<li><a href="#factura">Factura</a></li>
+<li><a href="#storage">LocalStorage</a></li>
+<li><a href="#contacto">Contáctanos</a></li>
+</ul>
+<button class="theme-btn" onclick="toggleTheme()">🌙 Tema</button>
+</nav>
+<section class="hero" id="inicio">
+<h2>Proyecto Final Web</h2>
+<p>Página web interactiva desarrollada para el curso de Lenguajes de Programación.</p>
+<div class="cards">
+<div class="card"><h3>Calculadora</h3><p>Operaciones matemáticas dinámicas.</p></div>
+<div class="card"><h3>Factura</h3><p>Facturación profesional e impresión.</p></div>
+<div class="card"><h3>LocalStorage</h3><p>Persistencia de datos del navegador.</p></div>
+</div>
+</section>
+<section id="calculadora">
+<h2 style="text-align:center;margin-bottom:30px;">Calculadora</h2>
+<div class="calculator">
+<input type="text" class="display" id="display" readonly>
+<div class="calc-buttons">
+<button onclick="add('7')">7</button>
+<button onclick="add('8')">8</button>
+<button onclick="add('9')">9</button>
+<button onclick="add('/')">/</button>
+<button onclick="add('4')">4</button>
+<button onclick="add('5')">5</button>
+<button onclick="add('6')">6</button>
+<button onclick="add('*')">*</button>
+<button onclick="add('1')">1</button>
+<button onclick="add('2')">2</button>
+<button onclick="add('3')">3</button>
+<button onclick="add('-')">-</button>
+<button onclick="add('0')">0</button>
+<button onclick="add('.')">.</button>
+<button onclick="calculate()">=</button>
+<button onclick="clearDisplay()">C</button>
+<button onclick="add('+')">+</button>
+</div>
+</div>
+</section>
+<section id="factura">
+<h2 style="text-align:center;margin-bottom:30px;">Sistema de Facturación</h2>
+<div class="invoice">
+<p><strong>Fecha: <span id="fechaActual"></span></strong></p>
+<p><strong>Hora: <span id="horaActual"></span></strong></p>
+<input type="text" id="cliente" placeholder="Nombre del Cliente">
+<input type="text" id="nit" placeholder="NIT o DPI">
+<input type="text" id="direccion" placeholder="Dirección">
+<h3 style="margin-top:20px;">Productos</h3>
+<input type="text" id="producto" placeholder="Nombre del Producto">
+<input type="number" id="cantidad" placeholder="Cantidad">
+<input type="number" id="precio" placeholder="Precio Unitario">
+<button onclick="agregarProducto()">➕ Agregar Producto</button>
+<table class="table">
+<thead><tr><th>Producto</th><th>Cantidad</th><th>Precio</th><th>Subtotal</th><th>Acción</th></tr></thead>
+<tbody id="tablaProductos"></tbody>
+</table>
+<h2 style="margin-top:20px;">Total: Q <span id="total">0.00</span></h2>
+<button onclick="guardarFactura()">💾 Guardar Factura</button>
+<button onclick="window.print()">🖨️ Imprimir Factura</button>
+</div>
+</section>
+<section id="storage">
+<h2 style="text-align:center;margin-bottom:30px;">LocalStorage</h2>
+<div class="form-container">
+<input type="text" id="nombre" placeholder="Nombre">
+<input type="text" id="apellido" placeholder="Apellido">
+<input type="number" id="edad" placeholder="Edad">
+<input type="email" id="correo" placeholder="Correo">
+<input type="text" id="telefono" placeholder="Teléfono">
+<button onclick="guardarDatos()">Guardar Datos</button>
+<div id="lista"></div>
+</div>
+</section>
+<section id="contacto">
+<h2 style="text-align:center;margin-bottom:30px;">Contáctanos</h2>
+<div class="form-container">
+<iframe src="https://maps.google.com/maps?q=Pattzi+caffe+Guatemala&t=&z=15&ie=UTF8&iwloc=&output=embed"></iframe>
+<a href="https://wa.me/50251825353" target="_blank"><button>💬 Contactar por WhatsApp</button></a>
+</div>
+</section>
+<footer>© 2026 Proyecto Final - Lenguajes de Programación</footer>
+<script src="JS/index.js"></script>
+</body>
+</html>
